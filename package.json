@@ -1,0 +1,17 @@
+{
+  "name": "sampati-plugin-zoho",
+  "version": "0.1.0",
+  "description": "Official Sampati platform plugin for Zoho — read-only users, roles, MFA, audit logs, and backup metadata.",
+  "type": "module",
+  "license": "MIT",
+  "author": "VayuX Systems LLP <contact@vayuxsystems.com>",
+  "homepage": "https://github.com/VayuX-Systems/sampati-plugin-zoho",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VayuX-Systems/sampati-plugin-zoho.git"
+  },
+  "engines": { "node": ">=18.0.0" },
+  "main": "./src/plugin.js",
+  "scripts": { "test": "node --test tests/*.test.js", "start": "node src/plugin.js" },
+  "files": ["manifest.yaml", "src", "docs", "README.md", "LICENSE", "CHANGELOG.md", "SECURITY.md"]
+}

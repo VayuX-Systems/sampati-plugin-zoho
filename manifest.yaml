@@ -1,0 +1,67 @@
+schema_version: "1.0.0"
+id: "zoho.org"
+name: "Zoho"
+version: "0.1.0"
+plugin_type: "platform"
+sdk_version: ">=0.1.0,<0.2.0"
+runtime: "node"
+entrypoint: "src/plugin.js"
+command: ["node", "src/plugin.js"]
+description: "Official Sampati platform plugin for Zoho — collects read-only users, roles, MFA status, audit logs, and data backup metadata across India and global Zoho data centers."
+author: "VayuX Systems LLP"
+license: "MIT"
+homepage: "https://github.com/VayuX-Systems/sampati-plugin-zoho"
+permissions:
+  - scope: "ZohoCRM.users.READ"
+    reason: "Inventory Zoho organization users, status, and profiles."
+    read_only: true
+  - scope: "ZohoCRM.settings.roles.READ"
+    reason: "Inspect Zoho role hierarchy and least-privilege indicators."
+    read_only: true
+  - scope: "ZohoCRM.settings.data_backup.READ"
+    reason: "Read scheduled data backup configuration metadata."
+    read_only: true
+  - scope: "ZohoCRM.settings.READ"
+    reason: "Verify audit log export availability and org security metadata."
+    read_only: true
+provides_evidence_types:
+  - "identity_config"
+  - "access_control_config"
+  - "logging_config"
+  - "backup_config"
+  - "security_config"
+config_schema:
+  - name: "region"
+    label: "Zoho Data Center Region"
+    type: "select"
+    description: "Select the Zoho data center hosting your organization (India defaults to 'in')."
+    required: true
+    default: "in"
+    options: ["in", "com", "eu", "au", "jp", "ca"]
+  - name: "client_id"
+    label: "OAuth Client ID"
+    type: "string"
+    description: "Zoho API Console Self Client or Server-based OAuth Client ID."
+    required: true
+  - name: "api_base_url"
+    label: "API Base URL Override"
+    type: "url"
+    description: "Optional override for Zoho API base URL (auto-derived from region if blank)."
+    required: false
+  - name: "accounts_base_url"
+    label: "Accounts Base URL Override"
+    type: "url"
+    description: "Optional override for Zoho OAuth accounts URL (auto-derived from region if blank)."
+    required: false
+  - name: "client_secret"
+    label: "OAuth Client Secret"
+    type: "secret"
+    description: "Zoho OAuth Client Secret. Never logged or stored in evidence."
+    required: true
+    secret: true
+  - name: "refresh_token"
+    label: "OAuth Refresh Token"
+    type: "secret"
+    description: "Read-only OAuth refresh token for automatic access token refresh."
+    required: true
+    secret: true
