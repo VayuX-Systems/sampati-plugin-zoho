@@ -1,0 +1,20 @@
+[package]
+name = "sampati-plugin-zoho"
+version = "0.2.0"
+edition = "2021"
+description = "Official Sampati platform plugin for Zoho — read-only users, roles, MFA status, audit logs, and data backup metadata."
+license = "MIT"
+authors = ["VayuX Systems LLP"]
+repository = "https://github.com/VayuX-Systems/sampati-plugin-zoho"
+
+[[bin]]
+name = "sampati-plugin-zoho"
+path = "src/main.rs"
+
+[dependencies]
+sampati-sdk = { git = "https://github.com/VayuX-Systems/sampati-plugin-sdk", tag = "v0.1.4-beta" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"

@@ -4,8 +4,12 @@ Official MIT-licensed Sampati platform plugin (`zoho.org`) for **Zoho** — Indi
 
 ## Quickstart
 
+Rust plugin built on sampati-sdk v0.1.4-beta. Build the binary into `bin/` as shown below; Sampati runs `./bin/sampati-plugin-zoho` over the stdio protocol.
+
 ```bash
-npm test
+cargo test
+cargo build --release
+mkdir -p bin && cp target/release/sampati-plugin-zoho bin/
 ```
 
 See [docs/SETUP.md](docs/SETUP.md) for Zoho API Console OAuth setup.

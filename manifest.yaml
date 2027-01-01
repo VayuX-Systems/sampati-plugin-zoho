@@ -1,12 +1,12 @@
 schema_version: "1.0.0"
 id: "zoho.org"
 name: "Zoho"
-version: "0.1.0"
+version: "0.2.0"
 plugin_type: "platform"
 sdk_version: ">=0.1.0,<0.2.0"
-runtime: "node"
-entrypoint: "src/plugin.js"
-command: ["node", "src/plugin.js"]
+runtime: "binary"
+entrypoint: "bin/sampati-plugin-zoho"
+command: ["./bin/sampati-plugin-zoho"]
 description: "Official Sampati platform plugin for Zoho — collects read-only users, roles, MFA status, audit logs, and data backup metadata across India and global Zoho data centers."
 author: "VayuX Systems LLP"
 license: "MIT"
@@ -24,6 +24,19 @@ permissions:
   - scope: "ZohoCRM.settings.READ"
     reason: "Verify audit log export availability and org security metadata."
     read_only: true
+allowed_hosts:
+  - "www.zohoapis.in"
+  - "accounts.zoho.in"
+  - "www.zohoapis.com"
+  - "accounts.zoho.com"
+  - "www.zohoapis.eu"
+  - "accounts.zoho.eu"
+  - "www.zohoapis.com.au"
+  - "accounts.zoho.com.au"
+  - "www.zohoapis.jp"
+  - "accounts.zoho.jp"
+  - "www.zohoapis.ca"
+  - "accounts.zoho.ca"
 provides_evidence_types:
   - "identity_config"
   - "access_control_config"
